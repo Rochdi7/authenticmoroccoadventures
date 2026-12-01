@@ -4,7 +4,7 @@
 |--------------------------------------------------------------------------
 | Per-page SEO (title, meta description, optional H1)
 |--------------------------------------------------------------------------
-| Source of every keyword: docs/seo/keyword-research/04-keyword-mapping.csv
+| Source of every keyword: Semrush keyword mapping, 2026-11 (summary: docs/seo.md)
 | (Authentic Morocco Adventures only). Titles stay <= 60 characters.
 |
 | Lookup is by the PRODUCTION slug. When an entry is missing, the views fall

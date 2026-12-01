@@ -42,7 +42,14 @@ public/assets/css/           Compiled CSS  (main.css / main.min.css, vendors.*)
 public/assets/sass/          SCSS source (compile to the above)
 public/assets/js/            Site JS (main.js/min, vendors, favorites.js, homepage)
 public/sitemap.xml, robots.txt
+docs/seo.md                  All SEO work in one page (history, how it's wired, open items)
+docs/program-import.md       tours-data.md importer + program images
+content-drafts/<post>/       article.md + notes.md (+ paste-ready HTML)
 ```
+
+Docs rule: keep docs few and short — update `docs/seo.md` / `docs/program-import.md`
+instead of adding new report files. Client PDFs/DOCX live outside the repo in
+`../Devis & Rapport/` (named `YYYY-MM_Mois_...`).
 
 ### Frontend Blade map (`resources/views/front/`)
 
