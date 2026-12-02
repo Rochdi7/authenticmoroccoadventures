@@ -106,7 +106,9 @@ lost meaningful volume, and 3 weeks after go-live is too early to judge rankings
 5. **Authority** — a new domain with no measured backlinks; KD 25–38 terms need links: Google Business
    Profile, Tripadvisor listing, a few travel directories.
 
-### Implemented 2026-12-02 (not deployed)
+### Implemented 2026-12-02 — deployed 2026-12-02 (commit `ea1713b`)
+
+**Verified live after deploy:** sitemap valid XML, 105 URLs, all 105 return 200 with no `noindex`; 9 listing pages present; `/locations/morocco` and the thin filter pages excluded (still 200 + `noindex, follow`); new `/trekking` and September meta descriptions live.
 
 | File | Change |
 |---|---|
@@ -129,7 +131,7 @@ now has 77 (changed in commit `44f5951`). Already failing before this work; unre
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | Deploy the 2026-12-02 changes, then run `php artisan sitemap:generate` on the server | Dev (approval) |
+| 1 | ~~Deploy the 2026-12-02 changes + `sitemap:generate`~~ — done and verified 2026-12-02 | Done |
 | 2 | Paste the updated September article in the admin (headings, Marrakech paragraph, fixed links) | Admin |
 | 3 | Verify the site in Google Search Console (Domain property via DNS) and submit the sitemap | Client |
 | 4 | Real prices (`base_price` is 0) and real reviews → unlocks price/star rich results | Client |
