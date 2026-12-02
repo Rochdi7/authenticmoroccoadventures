@@ -47,7 +47,8 @@ Run reports / rollback manifests: `storage/app/program-import/reports/run-{id}.j
 ## Images
 
 - Source images: `public/assets/images/programs/<Category>/<Program>/` (cover + gallery WebP).
-- State (2026-07-12): **61/77** programs have cover + gallery (122 media rows).
+- State (2026-07-12): **61/77** programs had cover + gallery (122 media rows). Since commit `44f5951`
+  `tours-data.md` has images for all 77; `ToursDataParserTest` still expects 61 and fails (update the test).
 - **16 have no image** (13 day trips, 2 combined tours, 1 Spain & Morocco). Candidate photos exist
   in the old LMT project (`assets/images/lmt/`) but need preparation.
 - Flagged for replacement: watermarked images (Chefchaouen ×2, camel caravan, quad-biking cover),

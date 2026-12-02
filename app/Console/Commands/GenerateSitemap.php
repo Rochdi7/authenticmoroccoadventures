@@ -47,6 +47,22 @@ class GenerateSitemap extends Command
             ->add(Url::create(route('front.terms'))->setPriority(0.3))
             ->add(Url::create(route('front.privacy'))->setPriority(0.3));
 
+        // Tour listing landing pages (/tours/multi-day, /tours/day-trips/from/{city}, ...).
+        // Taken from config/seo_pages.php so the sitemap lists exactly the listing
+        // pages that have their own SEO text; noindexed ones are left out.
+        foreach (config('seo_pages.listings', []) as $key => $seo) {
+            if ($this->isNoindex($seo)) {
+                continue;
+            }
+
+            [$type, $locationSlug] = array_pad(explode('|', $key, 2), 2, '');
+            $url = $this->listingUrl($type, $locationSlug);
+
+            if ($url !== null) {
+                $sitemap->add(Url::create($url)->setPriority(0.8)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY));
+            }
+        }
+
         // Tours
         Tour::query()->select(['slug', 'updated_at'])->cursor()->each(function (Tour $tour) use ($sitemap) {
             $sitemap->add(
@@ -79,6 +95,11 @@ class GenerateSitemap extends Command
 
         // Locations
         Location::query()->select(['slug', 'updated_at'])->cursor()->each(function (Location $location) use ($sitemap) {
+            // Skip locations kept out of the index (e.g. the generic "morocco" page).
+            if ($this->isNoindex(config('seo_pages.locations.' . $location->slug, []))) {
+                return;
+            }
+
             $sitemap->add(
                 Url::create(route('front.locations.show', $location->slug))
                     ->setLastModificationDate($location->updated_at)
@@ -100,5 +121,23 @@ class GenerateSitemap extends Command
         $this->info('sitemap.xml generated at '.public_path('sitemap.xml'));
 
         return self::SUCCESS;
+    }
+
+    private function isNoindex(array $seo): bool
+    {
+        return str_contains(strtolower($seo['robots'] ?? ''), 'noindex');
+    }
+
+    /** Absolute URL of a listing key from config/seo_pages.php, or null if it has no clean route. */
+    private function listingUrl(string $type, string $locationSlug): ?string
+    {
+        return match (true) {
+            $type === '' && $locationSlug === ''  => null, // /tours itself is already listed above
+            $type === 'multi_day' && $locationSlug === '' => route('front.tours.multiDay'),
+            $type === 'day_trip' && $locationSlug === ''  => route('front.tours.dayTrips'),
+            $type === 'multi_day' => route('front.tours.multiDayFrom', $locationSlug),
+            $type === 'day_trip'  => route('front.tours.dayTripsFrom', $locationSlug),
+            default => null,
+        };
     }
 }

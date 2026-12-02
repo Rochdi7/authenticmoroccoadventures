@@ -420,7 +420,7 @@ return [
         'best-places-to-visit-in-morocco-in-september' => [
             'title'       => 'Morocco Weather in September & Best Places to Visit',
             'h1'          => 'Morocco Weather in September & Best Places to Visit',
-            'description' => 'Morocco weather in September by region: hot early-month days in Marrakech and the Sahara, a mild Atlantic coast and good Atlas trekking, plus where to go.',
+            'description' => 'Morocco weather in September by region: Marrakech and Sahara temperatures, a mild Atlantic coast and good Atlas trekking, plus the best places to visit.',
         ],
     ],
 

@@ -1,9 +1,9 @@
 @extends('front.layouts.app2')
 
 @section('title', 'Atlas Mountain Trekking in Morocco | Toubkal & Villages')
-@section('meta_description', 'Atlas mountain trekking in Morocco: guided Mount Toubkal summit treks and Berber village routes from Imlil with experienced local mountain guides.')
+@section('meta_description', 'Atlas mountain trekking and hiking tours in Morocco: guided Mount Toubkal summit treks and Berber village routes from Imlil with local mountain guides.')
 @section('og_title', 'Atlas Mountain Trekking in Morocco | Toubkal & Villages')
-@section('og_description', 'Atlas mountain trekking in Morocco: guided Mount Toubkal summit treks and Berber village routes from Imlil with experienced local mountain guides.')
+@section('og_description', 'Atlas mountain trekking and hiking tours in Morocco: guided Mount Toubkal summit treks and Berber village routes from Imlil with local mountain guides.')
 
 @section('content')
     {{-- Shift the hero image focus downward so the foreground is visible instead of
