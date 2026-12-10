@@ -133,6 +133,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
+// Sends a real email: logged-in users only (was public until 2026-12-10).
 Route::get('/test-mail', function () {
     \Illuminate\Support\Facades\Mail::raw('Test email from Laravel.', function ($message) {
         $message->to('localmoroccotour@gmail.com')
@@ -140,7 +141,7 @@ Route::get('/test-mail', function () {
     });
 
     return 'Mail sent!';
-});
+})->middleware('auth');
 
 // Admin routes
 Route::middleware(['auth'])->prefix('adminPanel')->name('admin.')->group(function () {

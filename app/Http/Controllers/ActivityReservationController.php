@@ -31,7 +31,8 @@ class ActivityReservationController extends Controller
             );
 
             return redirect()->back()
-                ->with('success', 'Your activity reservation has been submitted successfully!');
+                ->with('success', 'Your activity reservation has been submitted successfully!')
+                ->with('lead_submitted', 'activity_reservation'); // GA4 generate_lead
         } catch (\Exception $e) {
             Log::error('Activity reservation error: ' . $e->getMessage());
 

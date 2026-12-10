@@ -31,7 +31,8 @@ class TourReservationController extends Controller
             );
 
             return redirect()->back()
-                ->with('success', 'Your reservation has been submitted successfully!');
+                ->with('success', 'Your reservation has been submitted successfully!')
+                ->with('lead_submitted', 'tour_reservation'); // GA4 generate_lead
         } catch (\Exception $e) {
             Log::error('Reservation error: ' . $e->getMessage());
 

@@ -20,6 +20,7 @@
       gtag('js', new Date());
       gtag('config', 'G-9M525H2VB2');
     </script>
+    @include('front.partials._analytics-events')
 
     <!-- Preconnect to critical origins -->
 

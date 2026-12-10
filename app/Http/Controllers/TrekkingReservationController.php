@@ -32,7 +32,8 @@ class TrekkingReservationController extends Controller
             );
 
             return redirect()->back()
-                ->with('success', 'Your trekking reservation has been submitted successfully!');
+                ->with('success', 'Your trekking reservation has been submitted successfully!')
+                ->with('lead_submitted', 'trekking_reservation'); // GA4 generate_lead
         } catch (\Exception $e) {
             Log::error('Trekking reservation error: ' . $e->getMessage());
 

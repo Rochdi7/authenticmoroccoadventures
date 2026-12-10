@@ -31,6 +31,7 @@ class ContactController extends Controller
                 ->with('contact_error', 'Sorry, we could not send your message right now. Please try again later or contact us directly.');
         }
 
-        return back()->with('contact_success', 'Your message has been sent. We’ll get back to you soon!');
+        return back()->with('contact_success', 'Your message has been sent. We’ll get back to you soon!')
+            ->with('lead_submitted', 'contact'); // GA4 generate_lead
     }
 }
