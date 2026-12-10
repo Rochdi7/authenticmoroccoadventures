@@ -67,6 +67,9 @@ Route::prefix('tours')->name('front.tours.')->group(function () {
         return $controller->index($request);
     })->name('dayTripsFrom');
 
+    // Curated luxury collection (2026-12-10). Must stay above /{slug}; no tour uses the slug "luxury".
+    Route::get('/luxury', [FrontTourController::class, 'luxury'])->name('luxury');
+
     Route::get('/{slug}', [FrontTourController::class, 'show'])->name('show');
     Route::post('/{slug}/leave-review', [FrontTourController::class, 'leaveReview'])->name('leaveReview')->middleware('recaptcha:leave_review');
     Route::post('/{slug}/reserve', [TourReservationController::class, 'store'])->name('reserve')->middleware('recaptcha:reserve');

@@ -121,26 +121,7 @@ class FrontTourController extends Controller
 
         $tours = $tours->paginate(12);
 
-        $tourIds = $tours->pluck('id');
-
-        $avgRatings = \App\Models\Review::query()
-            ->selectRaw('reviewable_id, AVG(rating) as avg_rating')
-            ->where('reviewable_type', \App\Models\Tour::class)
-            ->whereIn('reviewable_id', $tourIds)
-            ->groupBy('reviewable_id')
-            ->pluck('avg_rating', 'reviewable_id');
-
-        $reviewCounts = \App\Models\Review::query()
-            ->selectRaw('reviewable_id, COUNT(*) as count_reviews')
-            ->where('reviewable_type', \App\Models\Tour::class)
-            ->whereIn('reviewable_id', $tourIds)
-            ->groupBy('reviewable_id')
-            ->pluck('count_reviews', 'reviewable_id');
-
-        foreach ($tours as $tour) {
-            $tour->avg_rating = $avgRatings[$tour->id] ?? 0.0;
-            $tour->reviews_count = $reviewCounts[$tour->id] ?? 0;
-        }
+        $this->attachRatings($tours);
 
         if (!empty($selectedRatings)) {
             $filtered = $tours->filter(function ($tour) use ($selectedRatings) {
@@ -226,16 +207,127 @@ class FrontTourController extends Controller
             $title .= ' – Page ' . $page;
         }
 
+        $h1 = $seo['h1'] ?? $seo['title'];
+
+        // Breadcrumb trail (JSON-LD): Home > Tours > Multi-Day Tours > {city listing}.
+        $crumbs = [['name' => 'Home', 'url' => url('/')], ['name' => 'Tours', 'url' => route('front.tours.index')]];
+        if ($type !== '') {
+            $crumbs[] = $type === 'day_trip'
+                ? ['name' => 'Day Trips', 'url' => route('front.tours.dayTrips')]
+                : ['name' => 'Multi-Day Tours', 'url' => route('front.tours.multiDay')];
+            if ($location) {
+                $crumbs[] = ['name' => $h1, 'url' => url()->current()];
+            }
+        }
+
         return [
             'title'         => $title,
-            'h1'            => $seo['h1'] ?? $seo['title'],
+            'h1'            => $h1,
             'description'   => $seo['description'],
             'intro'         => isset($seo['intro']) ? str_replace(':count', (string) $total, $seo['intro']) : null,
             'robots'        => $robots,
             'canonical'     => $filterParams->isNotEmpty() ? url()->current() : $canonical,
             'location_url'  => ($location && isset($seo['location_link'])) ? route('front.locations.show', $location->slug) : null,
             'location_text' => $seo['location_link'] ?? null,
+            // Long-form copy (config/seo_content.php) only on the clean first page,
+            // so ?page=2 and filtered variants never repeat it.
+            'content'       => ($page === 1 && $filterParams->isEmpty())
+                ? config('seo_content.listings.' . $type . '|' . $slug)
+                : null,
+            'breadcrumbs'   => $crumbs,
         ];
+    }
+
+    /**
+     * /tours/luxury — curated collection (config/seo_content.php 'luxury'), rendered
+     * with the standard tour listing template. Added 2026-12-10.
+     */
+    public function luxury(Request $request)
+    {
+        $slugs   = config('seo_content.luxury.tour_slugs', []);
+        $aliases = config('seo_pages.aliases.tours', []); // old slug => production slug
+
+        // Accept pre-rename slugs that still exist in some databases (e.g. local copies).
+        $lookup = $slugs;
+        foreach ($aliases as $old => $new) {
+            if (in_array($new, $slugs, true)) {
+                $lookup[] = $old;
+            }
+        }
+
+        $tours = Tour::with(['category', 'location'])
+            ->whereIn('slug', $lookup)
+            ->get()
+            ->sortBy(fn (Tour $tour) => array_search($aliases[$tour->slug] ?? $tour->slug, $slugs, true))
+            ->values();
+
+        $this->attachRatings($tours);
+
+        $paginator = new LengthAwarePaginator($tours, $tours->count(), max(1, $tours->count()), 1, [
+            'path' => $request->url(),
+        ]);
+
+        $seo = config('seo_pages.collections.luxury');
+        $hasQuery = collect($request->query())->filter(fn ($v) => $v !== null && $v !== '' && $v !== [])->isNotEmpty();
+
+        $listingSeo = [
+            'title'         => $seo['title'],
+            'h1'            => $seo['h1'],
+            'description'   => $seo['description'],
+            'intro'         => $seo['intro'],
+            // Never index an empty or query-string variant of the collection.
+            'robots'        => ($tours->isEmpty() || $hasQuery) ? 'noindex, follow' : 'index, follow',
+            'canonical'     => route('front.tours.luxury'),
+            'location_url'  => null,
+            'location_text' => null,
+            'content'       => $hasQuery ? null : config('seo_content.luxury'),
+            'breadcrumbs'   => [
+                ['name' => 'Home', 'url' => url('/')],
+                ['name' => 'Tours', 'url' => route('front.tours.index')],
+                ['name' => 'Luxury Tours', 'url' => route('front.tours.luxury')],
+            ],
+        ];
+
+        $minPrice = Tour::min('base_price') ?? 0;
+        $maxPrice = min((int) (Tour::max('base_price') ?? 0), 5000);
+        $durations = ['0-3 hours', '3-5 hours', '5-7 hours', 'Full day (7+ hours)', 'Multi-day'];
+
+        return view('front.tours.tour-list', [
+            'tours'          => $paginator,
+            'tourCategories' => TourCategory::all(),
+            'locations'      => Location::all(),
+            'durations'      => $durations,
+            'minPrice'       => $minPrice,
+            'maxPrice'       => $maxPrice,
+            'listingSeo'     => $listingSeo,
+        ]);
+    }
+
+    /** Sets avg_rating and reviews_count on each tour (two grouped queries, no N+1). */
+    private function attachRatings(iterable $tours): void
+    {
+        // A paginator must be unwrapped: collect($paginator) would collect its array form.
+        $items = $tours instanceof \Illuminate\Pagination\AbstractPaginator ? $tours->getCollection() : collect($tours);
+        $tourIds = $items->pluck('id');
+
+        $avgRatings = Review::query()
+            ->selectRaw('reviewable_id, AVG(rating) as avg_rating')
+            ->where('reviewable_type', Tour::class)
+            ->whereIn('reviewable_id', $tourIds)
+            ->groupBy('reviewable_id')
+            ->pluck('avg_rating', 'reviewable_id');
+
+        $reviewCounts = Review::query()
+            ->selectRaw('reviewable_id, COUNT(*) as count_reviews')
+            ->where('reviewable_type', Tour::class)
+            ->whereIn('reviewable_id', $tourIds)
+            ->groupBy('reviewable_id')
+            ->pluck('count_reviews', 'reviewable_id');
+
+        foreach ($tours as $tour) {
+            $tour->avg_rating = $avgRatings[$tour->id] ?? 0.0;
+            $tour->reviews_count = $reviewCounts[$tour->id] ?? 0;
+        }
     }
 
     public function show($slug)

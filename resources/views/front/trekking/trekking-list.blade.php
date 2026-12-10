@@ -5,6 +5,11 @@
 @section('og_title', 'Atlas Mountain Trekking in Morocco | Toubkal & Villages')
 @section('og_description', 'Atlas mountain trekking and hiking tours in Morocco: guided Mount Toubkal summit treks and Berber village routes from Imlil with local mountain guides.')
 
+@include('front.partials._breadcrumb-schema', ['crumbs' => [
+    ['name' => 'Home', 'url' => route('home')],
+    ['name' => 'Trekking', 'url' => route('front.trekking.index')],
+]])
+
 @section('content')
     {{-- Shift the hero image focus downward so the foreground is visible instead of
          only the sky at the top. Desktop is short & wide, so ease the crop back up;
@@ -1077,6 +1082,9 @@
                             </div>
                         </div>
                     @endif
+
+                    {{-- Hub copy + FAQ (config/seo_content.php), clean first page only. --}}
+                    @include('front.partials._seo-content', ['content' => request()->query() ? null : config('seo_content.pages.trekking')])
 
                 </div>
 

@@ -31,6 +31,13 @@
  @endif
 
  
+{{-- BreadcrumbList mirrors the visible trail: Home > Tours > {title}. --}}
+@include('front.partials._breadcrumb-schema', ['crumbs' => [
+    ['name' => 'Home', 'url' => url('/')],
+    ['name' => 'Tours', 'url' => route('front.tours.index')],
+    ['name' => $tour->title, 'url' => route('front.tours.show', $tour->slug)],
+]])
+
 @push('schema')
 @php
     // TouristTrip schema — built ONLY from fields that hold real data.

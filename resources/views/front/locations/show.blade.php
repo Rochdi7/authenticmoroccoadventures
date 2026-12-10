@@ -34,6 +34,12 @@
     @section('og_image', $seoImage)
 @endif
 
+@include('front.partials._breadcrumb-schema', ['crumbs' => [
+    ['name' => 'Home', 'url' => url('/')],
+    ['name' => 'Destinations', 'url' => route('front.locations.index')],
+    ['name' => $seoH1, 'url' => route('front.locations.show', $location->slug)],
+]])
+
 @section('content')
     <section class="layout-pt-xl layout-pb-xl">
         <div data-anim-wrap class="container">
@@ -86,6 +92,9 @@
                                             </h3>
 
                                             <div class="tourCard__rating mt-5">
+                                                {{-- Same rule as the listing cards (CLAUDE.md §6): no "0.0 (0)" -
+                                                     show "New tour" until a tour has real reviews. --}}
+                                                @if ((int) ($tour->reviews_count ?? 0) > 0)
                                                 <div class="d-flex items-center">
                                                     <div class="d-flex x-gap-5 pr-10">
                                                         @php
@@ -110,9 +119,14 @@
 
                                                     <span class="text-white text-13 ml-10">
                                                         {{ number_format($rating, 1) }}
-                                                        ({{ $tour->reviews_count ?? 0 }})
+                                                        ({{ $tour->reviews_count }})
                                                     </span>
                                                 </div>
+                                                @else
+                                                    {{-- White like the rest of the overlay text: the gold accent is
+                                                         darkened for light surfaces and unreadable on this dark card. --}}
+                                                    <span class="text-white text-13 fw-500">New tour</span>
+                                                @endif
                                             </div>
 
                                         </div>
@@ -143,6 +157,9 @@
                     </div>
                 @endforelse
             </div>
+
+            {{-- Destination guide + links to this city's tours (config/seo_content.php). --}}
+            @include('front.partials._seo-content', ['content' => config('seo_content.locations.' . $location->slug)])
         </div>
 
         <style>

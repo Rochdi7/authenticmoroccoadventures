@@ -13,6 +13,8 @@ Client-facing reports (PDF/DOCX) live outside the repo in
 | 2026-11-12 | Implementation (commit `0b57fa8`) | Keyword-based titles/metas/H1s, listing SEO, 301s, sitemap. See below |
 | 2026-12-01 | Client report Sept–Nov | Visible on 14 search terms (US+UK), up from 7 |
 | 2026-12-02 | Keyword revalidation (560 units) + small fixes | 0 primaries replaced, 1 secondary removed, 3 added; sitemap script fixed. See below |
+| 2026-12-10 | Traffic investigation (1,800 units), no changes made | GSC "0 indexed" = wrong property (non-www URL-prefix; site 301s to www). Real causes: AS 2 / spam links, thin hubs, no prices/reviews. Proposals await approval. Report: `../Devis & Rapport/03_…/2026-12_December_SEO_Investigation_EN.md` |
+| 2026-12-10 | Approved fixes implemented **locally** (branch `seo/2026-12-approved-fixes`, not deployed; 4,140 units) | 2 primaries changed, `/tours/luxury` created, copy + FAQ on 7 hubs + luxury, copy on 7 destinations, breadcrumb schema, sitemap lastmod, GA4 lead events, `/test-mail` gated, login pages noindexed. See below. Report: `../Devis & Rapport/03_…/2026-12_December_SEO_Implementation_EN.md` |
 
 ## How SEO is wired in code
 
@@ -25,6 +27,12 @@ Client-facing reports (PDF/DOCX) live outside the repo in
 - Fallback route returns a real 404.
 - `public/sitemap.xml` is rebuilt nightly (03:00) by `php artisan sitemap:generate`. Since 2026-12-02 it
   includes the indexable listing pages from `config/seo_pages.php` and skips anything marked `noindex`.
+- `config/seo_content.php` — long-form copy (+ FAQ, except on locations) shown under the cards on page 1 of `/tours`, `/tours/multi-day`,
+  `/tours/day-trips`, the Marrakech desert and excursion hubs, `/tours/luxury`, `/activities`, `/trekking` and 7 `/locations/*` pages. Markup: `[text](/path)` (internal only) and
+  `**bold**`, rendered by `App\Support\SeoText` + `partials/_seo-content` (FAQPage JSON-LD only for these unique FAQs).
+- `partials/_breadcrumb-schema` — BreadcrumbList on listings, destinations and all product pages.
+- Sitemap `lastmod` = the later of the record's `updated_at` and the SEO date in `config/seo_pages.php`
+  (`last_modified` group dates, or an entry's `updated`). **When you change SEO text, bump that date.**
 - Tests: `tests/Feature/SeoPagesTest.php`.
 - Titles ≤ 60 chars; brand suffix " | Authentic Morocco Adventures" added only when it fits. Descriptions ≤ 160.
 
@@ -127,17 +135,57 @@ Google verification file) that no deployed commit touches, so `git pull --ff-onl
 Tests: 47 passed, 1 failed — `ToursDataParserTest` expects 61 programs with images, but `tours-data.md`
 now has 77 (changed in commit `44f5951`). Already failing before this work; unrelated to SEO.
 
+## Implemented 2026-12-10 — local only, awaiting deploy approval
+
+Backup: tag + branch `backup/pre-seo-2026-12-10` (= `034ee19`). Work on `seo/2026-12-approved-fixes`, uncommitted.
+
+| Page | Before | After |
+|---|---|---|
+| `/tours` | Primary *tours in morocco*. Title "Tours in Morocco \| Private Guided Tours & Day Trips", H1 "Private Guided Tours in Morocco" | Primary **morocco tours** (2,900 / 1,900, KD 38 / 25), *tours in morocco* kept as secondary. Title "Morocco Tours \| Private Guided Tours & Day Trips", H1 "Morocco Tours: Private Guided Tours & Day Trips". +466 words, FAQ |
+| `/tours/multi-day` | Primary *sahara desert tours*. Title "Sahara Desert Tours & Multi-Day Morocco Trips" | Primary **morocco desert tours** (390 / 390, KD 31 / 27), *sahara desert tours* kept. Title "Morocco Desert Tours \| Multi-Day Sahara Trips", H1 "Multi-Day Morocco Desert Tours to the Sahara". +487 words, FAQ |
+| `/tours/multi-day/from/marrakech-morocco` | Primary unchanged (*marrakech desert tours*) | Description leads with *Sahara desert tours from Marrakech*. +751 words, FAQ |
+| `/tours/luxury` (new) | – | Primary **morocco luxury tours** (390 / 50, KD 26). 5 curated private tours, +994 words, FAQ. Linked from `/tours` and `/tours/multi-day` copy; in sitemap |
+| `/tours/day-trips`, Marrakech excursions, `/activities`, `/trekking` | 1–2 intro sentences | Keywords unchanged. +326–367 words each, FAQ, BreadcrumbList |
+| 7 `/locations/*` | 24–42 unique words; tour cards showed "0.0 (0)" | +172–228 words each (things to do, getting there, how long to stay); "New tour" label when there are no reviews |
+| 5-day luxury tour | – | Description adds *luxury Morocco desert tour* |
+| All products | No breadcrumb schema | BreadcrumbList |
+
+Old values are kept as comments in `config/seo_pages.php`. Every fact in the copy comes from the product pages.
+Not added: FAQPage on product pages (same 8 questions on every product).
+
+**Search intent (Semrush SERPs, 10 Dec):** "morocco tours" = operator catalogue pages (matches `/tours`);
+"morocco desert tours" = small Moroccan operators' desert-tour listings (matches `/tours/multi-day`).
+
+**Backlinks (10 Dec):** 142 referring domains, AS 2. They are **unsolicited automated spam**: link-seller ad anchors
+("proven contextual link placements for authenticmoroccoadventures.com…", "…with fiverr"), casino/escort/gift-card `.shop/.online` sites,
+growth Jul 14 → Nov 142 domains. No sign of a paid PBN or package. **No disavow** (Google ignores these); revisit only on a manual action.
+
+**Also fixed:** `/test-mail` now needs login (was a public GET sending mail; URL kept). Login/register/password pages: title "… | Authentic Morocco Adventures", `noindex`, template description removed. GA4: `generate_lead` after a successful reservation/contact form (controllers flash `lead_submitted`), plus `whatsapp_click` / `phone_click` / `email_click` (`partials/_analytics-events`). **In GA4 Admin → Events, mark `generate_lead` and `whatsapp_click` as key events.**
+
+**Tests:** SEO 20/20 + `SiteHygieneTest` 3/3. Full suite: only the pre-existing `ToursDataParserTest` failure. Local sitemap
+generated OK (luxury included, lastmods correct); `public/sitemap.xml` restored afterwards.
+
+**Semrush 10 Dec:** 300 (3 SERPs) + 1,000 (AMA referring domains) + 600 (anchors) + 240 (history) + 2,000 (2 competitors'
+referring domains) = **4,140**. Balance: 32,600. No Position Tracking project exists yet.
+
+**Deploy (after approval):** merge to `main`, push; on Hostinger `git pull --ff-only`, `php artisan config:clear`,
+`php artisan view:clear`, `php artisan sitemap:generate`. If the deploy date is not 2026-12-10, update the `updated` /
+`last_modified` dates first. Then GSC: URL Inspection → Request indexing for `/tours`, `/tours/multi-day`, `/tours/luxury`.
+
 ## Open items
 
 | # | Item | Owner |
 |---|---|---|
 | 1 | ~~Deploy the 2026-12-02 changes + `sitemap:generate`~~ — done and verified 2026-12-02 | Done |
 | 2 | Paste the updated September article in the admin (headings, Marrakech paragraph, fixed links) | Admin |
-| 3 | Verify the site in Google Search Console (Domain property via DNS) and submit the sitemap | Client |
+| 3 | Verify the site in Google Search Console (Domain property via DNS) and submit the sitemap. **2026-12-10: a non-www URL-prefix property was created instead — it can only show redirects. Add the Domain (or `https://www.`) property** | Client |
 | 4 | Real prices (`base_price` is 0) and real reviews → unlocks price/star rich results | Client |
 | 5 | "Instant confirmation" text on tour/activity/trek pages, but bookings are emailed requests | Decision |
-| 6 | `/test-mail` is a public GET route that sends an email — remove or put behind `auth` | Dev |
-| 7 | New pages: "Things to do in Morocco" (5,400), "Best time to visit Morocco" (4,400), luxury landing (390) | Content |
+| 6 | ~~`/test-mail` public~~ — behind `auth` since 2026-12-10 | Done |
+| 7 | New pages: "Things to do in Morocco" (5,400), "Best time to visit Morocco" (4,400). ~~Luxury landing~~ built 2026-12-10 | Content |
 | 8 | Local DB is out of sync with production (slugs, posts) | Dev |
-| 9 | Auth page titles show the admin theme name | Dev |
-| 10 | Re-check rankings mid-January (one `resource_organic` call per country ≈ 150–300 units) | SEO |
+| 9 | ~~Auth page titles show the admin theme name~~ — fixed + `noindex` 2026-12-10 (admin-only layouts behind login unchanged) | Done |
+| 10 | Re-check rankings mid-January (one `resource_organic` call per country ≈ 150–300 units), or a Position Tracking project if approved | SEO |
+| 11 | Deploy the 2026-12-10 branch (awaiting approval) | Client |
+| 12 | Confirm for the luxury page: camp facilities (private bathroom, heating), hotel/riad upgrade options; then add prices and reviews | Client |
+| 13 | Legitimate links: Google Business Profile, Tripadvisor operator listing, GetYourGuide/Viator, Trustpilot/ProvenExpert, Morocco travel press | Client + SEO |

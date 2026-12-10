@@ -12,6 +12,8 @@
 @section('og_url', $listingSeo['canonical'])
 @section('meta_robots', $listingSeo['robots'])
 
+@include('front.partials._breadcrumb-schema', ['crumbs' => $listingSeo['breadcrumbs'] ?? []])
+
 @push('styles')
     {{-- Accessibility: these labels were <h5>, which skipped heading levels (h1 -> h5).
          They are field labels, not document headings, so they are now
@@ -1162,6 +1164,9 @@
                             </div>
                         </div>
                     @endif
+
+                    {{-- Hub copy + FAQ (config/seo_content.php), first clean page only. --}}
+                    @include('front.partials._seo-content', ['content' => $listingSeo['content'] ?? null])
 
                 </div>
             </div>

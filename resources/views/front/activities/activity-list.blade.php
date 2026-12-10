@@ -5,6 +5,11 @@
 @section('og_title', 'Marrakech Activities & Experiences | Authentic Morocco')
 @section('og_description', 'Marrakech activities with a local guide: hot air balloon, quad biking, camel rides, hammam, cooking class, food tour, Chez Ali and the Agafay luxury camp.')
 
+@include('front.partials._breadcrumb-schema', ['crumbs' => [
+    ['name' => 'Home', 'url' => route('home')],
+    ['name' => 'Activities', 'url' => route('front.activities.index')],
+]])
+
 @section('content')
     {{-- Shift the hero image focus downward so the foreground is visible instead of
          only the sky at the top. Desktop is short & wide, so ease the crop back up;
@@ -1063,6 +1068,9 @@
                             </div>
                         </div>
                     @endif
+
+                    {{-- Hub copy + FAQ (config/seo_content.php), clean first page only. --}}
+                    @include('front.partials._seo-content', ['content' => request()->query() ? null : config('seo_content.pages.activities')])
 
 
                 </div>
