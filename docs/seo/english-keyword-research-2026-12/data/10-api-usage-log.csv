@@ -1,0 +1,15 @@
+date,report,database,target_or_keywords,rows,units,purpose
+2026-11-10,"phrase_these/phrase_related/phrase_organic/backlinks_overview (16 requests)",us/uk,see archive DOMAIN-SEO-STRATEGY.md §7,,3520,November keyword study (archived)
+2026-12-02,resource_organic + phrase_these,us/uk,rankings + 36 primaries,,560,Revalidation
+2026-12-10,"resource_organic, phrase_these, phrase_organic x4, backlinks_overview x4, backlinks_refdomains",us/uk,investigation,,1800,Traffic investigation
+2026-12-10,"phrase_organic x3, backlinks_refdomains/anchors/historical, competitor refdomains",us/uk,implementation + backlinks,,4140,Implementation phase
+2026-12-13,phrase_these,us,45 missing keywords (default columns),42,420,Missing commercial/itinerary terms
+2026-12-13,phrase_these,us,22 keywords (KD + intent),22,220,KD/intent re-pull (first call lacked these columns)
+2026-12-13,phrase_these,uk,30 keywords,29,290,UK phrasings incl. holidays
+2026-12-13,phrase_these,ca,15 keywords,15,150,CA head terms
+2026-12-13,phrase_these,au,15 keywords,15,150,AU head terms
+2026-12-13,domain_rank,us,AMA + 6 competitors,7,70,Competitor size
+2026-12-13,resource_organic,us,moroccanjourneys.com (40 non-branded),40,400,Keyword gap
+2026-12-13,resource_organic,us,moroccotours.org (25),25,250,Keyword gap
+2026-12-13,resource_organic,us,authentic-morocco.com (25),25,250,Keyword gap
+2026-12-13,resource_organic,us,excursion-desert-maroc.com (25),25,250,Keyword gap

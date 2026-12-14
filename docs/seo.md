@@ -15,6 +15,7 @@ Client-facing reports (PDF/DOCX) live outside the repo in
 | 2026-12-02 | Keyword revalidation (560 units) + small fixes | 0 primaries replaced, 1 secondary removed, 3 added; sitemap script fixed. See below |
 | 2026-12-10 | Traffic investigation (1,800 units), no changes made | GSC "0 indexed" = wrong property (non-www URL-prefix; site 301s to www). Real causes: AS 2 / spam links, thin hubs, no prices/reviews. Proposals await approval. Report: `../Devis & Rapport/03_…/2026-12_December_SEO_Investigation_EN.md` |
 | 2026-12-10 | Approved fixes implemented **locally** (branch `seo/2026-12-approved-fixes`, not deployed; 4,140 units) | 2 primaries changed, `/tours/luxury` created, copy + FAQ on 7 hubs + luxury, copy on 7 destinations, breadcrumb schema, sitemap lastmod, GA4 lead events, `/test-mail` gated, login pages noindexed. See below. Report: `../Devis & Rapport/03_…/2026-12_December_SEO_Implementation_EN.md` |
+| 2026-12-13 | English keyword research & traffic recovery study (2,450 units), research only, no site changes | 134-keyword map (US/UK/CA/AU), competitor gap, technical audit, 30/60/90 roadmap. New: bingbot 403, unverified Tripadvisor badge, old brand in `/trekking` media text. Folder: `docs/seo/english-keyword-research-2026-12/` (start with `00-executive-summary.md`). 2026-12-14: research approved; trust evidence, Bing 403, GSC steps and the implementation proposal in `11-implementation-preparation.md` (nothing implemented) |
 
 ## How SEO is wired in code
 
