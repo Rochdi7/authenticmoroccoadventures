@@ -1031,7 +1031,49 @@
                 height: 100%;
                 object-fit: cover;
             }
+
+            /* Few destinations (<= 6): a centred, wrapping row instead of a
+               left-aligned slider with dead arrows. 5 items = one centred row
+               on desktop, 3 + 2 centred rows on mobile. */
+            .destGrid {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 40px 48px;
+            }
+            .destGrid__item {
+                flex: 0 0 160px;
+                max-width: 160px;
+            }
+            @media (max-width: 767px) {
+                .destGrid {
+                    gap: 28px 12px;
+                }
+                .destGrid__item {
+                    flex: 0 0 calc((100% - 24px) / 3);
+                    max-width: calc((100% - 24px) / 3);
+                }
+                .destGrid .destAvatar__image {
+                    width: 96px;
+                    height: 96px;
+                }
+                .destGrid .destAvatar h3 {
+                    margin-top: 12px;
+                    font-size: 14px;
+                    line-height: 1.35;
+                }
+                .destGrid .destAvatar .text-14 {
+                    font-size: 13px;
+                }
+            }
+
+            /* Slider mode (> 6): let Swiper's lock class actually hide the
+               arrows when every slide already fits (theme sets display:flex). */
+            .navAbsolute__button.swiper-button-lock {
+                display: none;
+            }
         </style>
+        @php $destGrid = $locationsForSection->count() <= 6; @endphp
         <section class="layout-pt-xl layout-pb-xl">
             <div data-anim-wrap class="container">
                 <div data-anim-child="slide-up" class="row y-gap-10 justify-between items-end">
@@ -1047,11 +1089,11 @@
                 </div>
 
                 <div data-anim-child="slide-up delay-2" class="relative pt-40 sm:pt-20">
-                    <div class="overflow-hidden js-section-slider" data-gap="36"
+                    <div @if ($destGrid) class="destGrid__wrap" @else class="overflow-hidden js-section-slider" data-gap="36"
                         data-slider-cols="xl-8 lg-5 md-4 sm-3 base-2" data-nav-prev="js-slider5-prev"
-                        data-nav-next="js-slider5-next">
+                        data-nav-next="js-slider5-next" @endif>
 
-                        <div class="swiper-wrapper">
+                        <div class="{{ $destGrid ? 'destGrid' : 'swiper-wrapper' }}">
                             @foreach ($locationsForSection as $location)
                                 @php
                                     $media = $location->getFirstMedia('locations');
@@ -1060,7 +1102,7 @@
                                     $title = $media?->getCustomProperty('title') ?? $location->name;
                                 @endphp
 
-                                <div class="swiper-slide">
+                                <div class="{{ $destGrid ? 'destGrid__item' : 'swiper-slide' }}">
                                     <a href="{{ route('front.locations.show', $location->slug) }}"
                                         class="destAvatar -hover-image-scale"
                                         title="{{ $title }}">
@@ -1080,6 +1122,7 @@
                         </div>
                     </div>
 
+                    @unless ($destGrid)
                     <div class="navAbsolute">
                         <button class="navAbsolute__button bg-white js-slider5-prev" aria-label="Previous slide">
                             <i class="icon-arrow-left text-14"></i>
@@ -1088,6 +1131,7 @@
                             <i class="icon-arrow-right text-14"></i>
                         </button>
                     </div>
+                    @endunless
                 </div>
             </div>
         </section>
