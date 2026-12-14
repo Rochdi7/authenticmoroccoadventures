@@ -14,7 +14,7 @@ Client-facing reports (PDF/DOCX) live outside the repo in
 | 2026-12-01 | Client report Sept–Nov | Visible on 14 search terms (US+UK), up from 7 |
 | 2026-12-02 | Keyword revalidation (560 units) + small fixes | 0 primaries replaced, 1 secondary removed, 3 added; sitemap script fixed. See below |
 | 2026-12-10 | Traffic investigation (1,800 units), no changes made | GSC "0 indexed" = wrong property (non-www URL-prefix; site 301s to www). Real causes: AS 2 / spam links, thin hubs, no prices/reviews. Proposals await approval. Report: `../Devis & Rapport/03_…/2026-12_December_SEO_Investigation_EN.md` |
-| 2026-12-10 | Approved fixes implemented **locally** (branch `seo/2026-12-approved-fixes`, not deployed; 4,140 units) | 2 primaries changed, `/tours/luxury` created, copy + FAQ on 7 hubs + luxury, copy on 7 destinations, breadcrumb schema, sitemap lastmod, GA4 lead events, `/test-mail` gated, login pages noindexed. See below. Report: `../Devis & Rapport/03_…/2026-12_December_SEO_Implementation_EN.md` |
+| 2026-12-10 | Approved fixes implemented and **deployed 2026-12-10** (commits `3fea9bf`, `f3e3bd8`; 4,140 units) | 2 primaries changed, `/tours/luxury` created, copy + FAQ on 7 hubs + luxury, copy on 7 destinations, breadcrumb schema, sitemap lastmod, GA4 lead events, `/test-mail` gated, login pages noindexed. See below. Report: `../Devis & Rapport/03_…/2026-12_December_SEO_Implementation_EN.md` |
 | 2026-12-13 | English keyword research & traffic recovery study (2,450 units), research only, no site changes | 134-keyword map (US/UK/CA/AU), competitor gap, technical audit, 30/60/90 roadmap. New: bingbot 403, unverified Tripadvisor badge, old brand in `/trekking` media text. Folder: `docs/seo/english-keyword-research-2026-12/` (start with `00-executive-summary.md`). 2026-12-14: research approved; trust evidence, Bing 403, GSC steps and the implementation proposal in `11-implementation-preparation.md` (nothing implemented) |
 
 ## How SEO is wired in code
@@ -136,7 +136,11 @@ Google verification file) that no deployed commit touches, so `git pull --ff-onl
 Tests: 47 passed, 1 failed — `ToursDataParserTest` expects 61 programs with images, but `tours-data.md`
 now has 77 (changed in commit `44f5951`). Already failing before this work; unrelated to SEO.
 
-## Implemented 2026-12-10 — local only, awaiting deploy approval
+## Implemented 2026-12-10 — deployed 2026-12-10
+
+**Verified live after deploy:** sitemap 106 URLs, all 200 (16 lastmod 2026-12-10, 81 2026-11-12); `/tours/luxury` 200 with 5 tours;
+new titles/H1s + BreadcrumbList/FAQPage on the 7 hubs and luxury; Marrakech destination shows "New tour", no "0.0 (0)";
+`/login` noindex + brand title; GA4 click tracking present; `/test-mail` → 302 to login.
 
 Backup: tag + branch `backup/pre-seo-2026-12-10` (= `034ee19`). Work on `seo/2026-12-approved-fixes`, uncommitted.
 
@@ -187,6 +191,6 @@ referring domains) = **4,140**. Balance: 32,600. No Position Tracking project ex
 | 8 | Local DB is out of sync with production (slugs, posts) | Dev |
 | 9 | ~~Auth page titles show the admin theme name~~ — fixed + `noindex` 2026-12-10 (admin-only layouts behind login unchanged) | Done |
 | 10 | Re-check rankings mid-January (one `resource_organic` call per country ≈ 150–300 units), or a Position Tracking project if approved | SEO |
-| 11 | Deploy the 2026-12-10 branch (awaiting approval) | Client |
+| 11 | ~~Deploy the 2026-12-10 branch~~ — done and verified 2026-12-10 | Done |
 | 12 | Confirm for the luxury page: camp facilities (private bathroom, heating), hotel/riad upgrade options; then add prices and reviews | Client |
 | 13 | Legitimate links: Google Business Profile, Tripadvisor operator listing, GetYourGuide/Viator, Trustpilot/ProvenExpert, Morocco travel press | Client + SEO |
