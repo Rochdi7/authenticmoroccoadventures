@@ -189,10 +189,13 @@ class SeoPagesTest extends TestCase
         $this->assertStringContainsString('Morocco Tours: Private Guided Tours &amp; Day Trips', $html);
         $this->assertStringContainsString('tours in Morocco', $html, '"tours in morocco" kept as secondary');
 
+        // 2026-12-23: reverted to "sahara desert tours" (proposal P-4) — "morocco desert
+        // tours" is LMT's own primary on its desert hub, so the 2026-12-10 swap created a
+        // cross-domain duplicate. Kept as secondary instead.
         $html = $this->get('/tours/multi-day')->assertOk()->getContent();
-        $this->assertSame('Morocco Desert Tours | Multi-Day Sahara Trips', $this->titleOf($html));
-        $this->assertStringContainsString('Multi-Day Morocco Desert Tours to the Sahara', $html);
-        $this->assertStringContainsString('Sahara desert tours', $html, '"sahara desert tours" kept as secondary');
+        $this->assertSame('Sahara Desert Tours | Multi-Day Morocco Trips', $this->titleOf($html));
+        $this->assertStringContainsString('Multi-Day Sahara Desert Tours in Morocco', $html);
+        $this->assertStringContainsString('Morocco desert tours', $html, '"morocco desert tours" kept as secondary');
     }
 
     public function test_listing_hubs_show_copy_faq_and_schema_on_page_one_only(): void

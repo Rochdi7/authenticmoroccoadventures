@@ -60,9 +60,13 @@
         {{-- Title --}}
         <title>Private Morocco Tours & Desert Trips | Authentic Morocco</title>
 
-        {{-- Meta description --}}
+        {{-- Meta description. 2026-12-23 (English keyword research, approved 2026-12-14,
+             proposal P-5): adds "private tour morocco" and "private driver morocco" (both free)
+             alongside the primary "private morocco tours". Before: "Private Morocco tours with
+             local travel specialists: Sahara desert adventures, Marrakech activities, Atlas
+             treks and day trips, planned around you." --}}
         <meta name="description"
-              content="Private Morocco tours with local travel specialists: Sahara desert adventures, Marrakech activities, Atlas treks and day trips, planned around you.">
+              content="A private tour of Morocco with your own private driver-guide: Sahara desert adventures, Marrakech activities, Atlas treks and day trips, planned around you.">
 
         {{-- Canonical --}}
         <link rel="canonical" href="https://www.authenticmoroccoadventures.com/">

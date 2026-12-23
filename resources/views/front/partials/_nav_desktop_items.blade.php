@@ -8,6 +8,10 @@
         Tours <i class="icon-chevron-down"></i>
     </a>
     <ul class="megaFlyout">
+        {{-- 2026-12-23, proposal P-3: link only, no design change --}}
+        <li class="megaFlyout__li">
+            <a href="{{ route('front.tours.luxury') }}">Luxury Tours</a>
+        </li>
         @forelse ($navMultiDayByCity as $city => $tours)
             @php $citySlug = \Illuminate\Support\Str::slug($city); @endphp
             <li class="megaFlyout__li -has-sub">

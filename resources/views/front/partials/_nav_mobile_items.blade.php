@@ -12,6 +12,10 @@
         <li class="submenu__item">
             <a href="{{ route('front.tours.multiDay') }}">All Tours</a>
         </li>
+        {{-- 2026-12-23, proposal P-3: link only, no design change --}}
+        <li class="submenu__item">
+            <a href="{{ route('front.tours.luxury') }}">Luxury Tours</a>
+        </li>
         @foreach ($navMultiDayByCity as $city => $tours)
             <li class="submenu__item -has-submenu js-has-submenu">
                 <a role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">

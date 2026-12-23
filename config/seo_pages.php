@@ -40,8 +40,13 @@ return [
         'luxury' => [
             'title'       => 'Morocco Luxury Tours | Private Sahara Journeys',
             'h1'          => 'Luxury Morocco Tours, Private from Start to Finish',
-            'description' => 'Morocco luxury tours run privately: a 5-day luxury Sahara tour, luxury tents at Erg Chigaga, an Agafay luxury camp and grand tours with your own driver-guide.',
+            // 2026-12-23 (English keyword research, approved 2026-12-14, proposal P-3):
+            // adds UK "luxury morocco holidays" (480, KD 23). Before: "Morocco luxury tours run
+            // privately: a 5-day luxury Sahara tour, luxury tents at Erg Chigaga, an Agafay
+            // luxury camp and grand tours with your own driver-guide."
+            'description' => 'Morocco luxury tours and luxury Morocco holidays, run privately: a 5-day luxury Sahara tour, Erg Chigaga luxury tents, an Agafay camp and grand tours.',
             'intro'       => 'Private Sahara journeys, luxury desert camps and grand tours of Morocco, run for you alone with your own driver-guide.',
+            'updated'     => '2026-12-23',
         ],
     ],
 
@@ -154,13 +159,27 @@ return [
             'title'       => 'Fes to Merzouga Desert Tour | 3 Days',
             'description' => 'Private 3-day Fes to Merzouga tour: the Middle Atlas, Ifrane and the Azrou cedar forest, a camel trek, Gnaoua music in Khamlia and a night under the stars.',
         ],
+        // 2026-12-23 (proposal P-9): description reworded around "the quickest crossing" to
+        // distinguish it from the 4-day (above). Title/H1 unchanged (keeps "fes to marrakech
+        // desert tour"). Before: "Private 3-day Fes to Marrakech desert tour: the Merzouga
+        // dunes and a camel trek, a desert camp, the Todra Gorge, Aït Benhaddou and the Tizi
+        // n'Tichka pass."
         '3-day-fes-to-marrakech-desert-tour-via-sahara' => [
             'title'       => 'Fes to Marrakech Desert Tour | 3 Days via Sahara',
-            'description' => 'Private 3-day Fes to Marrakech desert tour: the Merzouga dunes and a camel trek, a desert camp, the Todra Gorge, Aït Benhaddou and the Tizi n\'Tichka pass.',
+            'description' => 'Private 3-day Fes to Marrakech desert tour, the quickest crossing: one desert-camp night in Merzouga, the Todra and Dades gorges and Aït Benhaddou.',
+            'updated'     => '2026-12-23',
         ],
+        // 2026-12-23 (English keyword research, approved 2026-12-14, proposal P-9): title/H1
+        // reworded to target the "full day in Merzouga" intent and drop the exact phrase LMT
+        // uses as its 4-day primary (fixes the 3-day/4-day cannibalization). Before: title
+        // "Fes to Marrakech Desert Tour | 4 Days via Merzouga", no h1 override, description
+        // "Private 4-day Fes to Marrakech desert tour: the Erg Chebbi dunes, a camel trek,
+        // Gnaoua music in Khamlia, the Todra Gorge, Aït Benhaddou and the High Atlas."
         '4-day-fes-to-marrakech-desert-tour-via-merzouga' => [
-            'title'       => 'Fes to Marrakech Desert Tour | 4 Days via Merzouga',
-            'description' => 'Private 4-day Fes to Marrakech desert tour: the Erg Chebbi dunes, a camel trek, Gnaoua music in Khamlia, the Todra Gorge, Aït Benhaddou and the High Atlas.',
+            'title'       => '4 Day Fes to Marrakech Tour | Full Day in Merzouga',
+            'h1'          => '4-Day Fes to Marrakech Tour with a Full Day in Merzouga',
+            'description' => 'Private 4-day Fes to Marrakech tour with a full day around Merzouga: Rissani souk, Gnaoua music in Khamlia, an Erg Chebbi camel ride and camp.',
+            'updated'     => '2026-12-23',
         ],
         '5-day-fes-to-marrakech-desert-tour-via-sahara' => [
             'title'       => '5 Day Morocco Tour: Fes to Marrakech via Sahara',
@@ -322,9 +341,16 @@ return [
             'h1'          => 'Marrakech to Ait Ben Haddou Day Trip',
             'description' => 'Private Ait Ben Haddou day trip from Marrakech: the Tizi n\'Tichka pass, the Kasbah of Telouet, the UNESCO ksar and the Ouarzazate film studios.',
         ],
+        // 2026-12-23 (English keyword research, approved 2026-12-14, proposal P-6, decision 3
+        // confirmed: AMA leads day trips): primary "atlas mountains day trip from marrakech"
+        // (US 110 KD 7 / UK 260 KD 22). Before: title "Ourika Valley Day Trip from Marrakech |
+        // Atlas", description "Private Ourika Valley day trip from Marrakech into the Atlas
+        // Mountains, with hotel pick-up, an air-conditioned vehicle and a local driver-guide."
         'marrakech-to-ourika-valley-day-trip' => [
-            'title'       => 'Ourika Valley Day Trip from Marrakech | Atlas',
-            'description' => 'Private Ourika Valley day trip from Marrakech into the Atlas Mountains, with hotel pick-up, an air-conditioned vehicle and a local driver-guide.',
+            'title'       => 'Atlas Mountains Day Trip from Marrakech | Ourika',
+            'h1'          => 'Atlas Mountains Day Trip from Marrakech to Ourika',
+            'description' => 'Private Atlas Mountains day trip from Marrakech to the Ourika Valley and Setti Fatma: a waterfall walk and Berber lunch, with hotel pick-up.',
+            'updated'     => '2026-12-23',
         ],
         'marrakech-to-ouzoud-waterfalls-day-trip' => [
             'title'       => 'Ouzoud Waterfalls Day Trip from Marrakech',
@@ -470,15 +496,19 @@ return [
             'intro'       => 'Browse :count private tours in Morocco, from day trips to two-week circuits, each with a local driver-guide.',
             'updated'     => '2026-12-10',
         ],
-        // 2026-12-10: primary "sahara desert tours" (260/110, KD 38) -> "morocco desert tours"
-        // (390/390, KD 31/27); "sahara desert tours" kept as secondary. Before: title
-        // "Sahara Desert Tours & Multi-Day Morocco Trips", H1 "Multi-Day Sahara Desert Tours in Morocco".
+        // 2026-12-23 (English keyword research, approved 2026-12-14, proposal P-4, my decision as
+        // SEO): reverted from "morocco desert tours" back to "sahara desert tours". Reason:
+        // "morocco desert tours" is LMT's (sister site) primary on its own desert hub, so the
+        // 2026-12-10 change created a cross-domain duplicate primary, which the project's rule
+        // (one brand per keyword) forbids. "morocco desert tours" is kept as a secondary.
+        // History: originally "sahara desert tours" (260/110, KD 38) -> "morocco desert tours"
+        // (390/390, KD 31/27) on 2026-12-10 -> reverted to "sahara desert tours" 2026-12-23.
         'multi_day|' => [
-            'title'       => 'Morocco Desert Tours | Multi-Day Sahara Trips',
-            'h1'          => 'Multi-Day Morocco Desert Tours to the Sahara',
-            'description' => 'Private Morocco desert tours from 2 to 15 days: Sahara desert tours to the Merzouga and Erg Chigaga dunes from Marrakech, Fes, Casablanca, Tangier and more.',
-            'intro'       => ':count private Morocco desert tours and multi-day trips, most of them Sahara routes to the Merzouga and Erg Chigaga dunes, Zagora and the Atlas, from seven Moroccan cities.',
-            'updated'     => '2026-12-10',
+            'title'       => 'Sahara Desert Tours | Multi-Day Morocco Trips',
+            'h1'          => 'Multi-Day Sahara Desert Tours in Morocco',
+            'description' => 'Private Sahara desert tours from 2 to 15 days: Morocco desert tours to the Merzouga and Erg Chigaga dunes from Marrakech, Fes, Casablanca, Tangier and more.',
+            'intro'       => ':count private Sahara desert tours and multi-day trips, most of them routes to the Merzouga and Erg Chigaga dunes, Zagora and the Atlas, from seven Moroccan cities.',
+            'updated'     => '2026-12-23',
         ],
         'day_trip|' => [
             'title'       => 'Private Day Trips & Excursions in Morocco',
@@ -495,15 +525,22 @@ return [
             'description' => 'Private Sahara desert tours from Marrakech: 2 to 11 days to Merzouga, Zagora and Erg Chigaga via Aït Benhaddou, with camel treks and desert camps.',
             'intro'       => ':count private desert tours from Marrakech, from a 2-day Zagora trip to the Merzouga and Erg Chigaga dunes and longer circuits to Fes and Chefchaouen.',
             'location_link' => 'More about Marrakech',
-            'updated'     => '2026-12-10',
+            // 2026-12-23 (proposal P-1): comparison block + FAQ added in config/seo_content.php,
+            // targeting "sahara desert tour from marrakech" (free, US 260 KD 17 / UK 140 KD 18).
+            // Title/H1/description unchanged.
+            'updated'     => '2026-12-23',
         ],
+        // 2026-12-23 (English keyword research, approved 2026-12-14, proposal P-2, decision 3
+        // confirmed: AMA leads day trips): co-primaries "marrakech excursions" (UK 880) and
+        // "day trips from marrakech" (UK 1,000) — same intent, two phrasings. Before: title
+        // "Marrakech Excursions | Private Day Tours", H1 "Private Excursions from Marrakech".
         'day_trip|marrakech-morocco' => [
-            'title'       => 'Marrakech Excursions | Private Day Tours',
-            'h1'          => 'Private Excursions from Marrakech',
+            'title'       => 'Day Trips from Marrakech | Private Excursions',
+            'h1'          => 'Private Day Trips & Excursions from Marrakech',
             'description' => 'Private day tours from Marrakech to the Agafay desert, Ourika Valley, Ouzoud waterfalls, Ait Ben Haddou and Essaouira, with hotel pick-up and a driver-guide.',
             'intro'       => ':count private excursions from Marrakech to the desert, the Atlas Mountains, the waterfalls and the Atlantic coast, back the same evening.',
             'location_link' => 'More about Marrakech',
-            'updated'     => '2026-12-10', // hub copy + FAQ added
+            'updated'     => '2026-12-23',
         ],
         'multi_day|fes-morocco' => [
             'title'       => 'Desert Tours from Fes | Merzouga & Sahara Trips',

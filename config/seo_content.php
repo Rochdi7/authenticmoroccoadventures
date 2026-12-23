@@ -61,7 +61,8 @@ return [
             ],
         ],
 
-        // /tours/multi-day — primary "morocco desert tours" (+ "morocco desert tour", "sahara desert tours")
+        // /tours/multi-day — primary "sahara desert tours" (+ "morocco desert tours", "morocco desert tour")
+        // (reverted 2026-12-23, proposal P-4: "morocco desert tours" is LMT's primary on its own hub)
         'multi_day|' => [
             'sections' => [
                 [
@@ -139,8 +140,22 @@ return [
                         'October to April gives warm, comfortable days in the desert. From December to February the nights at the camp and on the Tizi n\'Tichka pass are cold, so bring warm layers. From June to August the Sahara is very hot in the middle of the day, which is why summer tours start early and plan the camel ride for the evening.',
                     ],
                 ],
+                [
+                    // 2026-12-23, proposal P-1: comparison block from the existing product facts above.
+                    'h2'   => 'Compare Marrakech desert tours at a glance',
+                    'list' => [
+                        '**2-day Zagora:** 1 night in camp · Draa Valley to the Zagora dunes · the shortest trip, back in Marrakech the next evening.',
+                        '**3-day Merzouga:** 1 night in camp · Dades Valley, Todra Gorge, Erg Chebbi dunes · the classic Sahara desert tour from Marrakech.',
+                        '**3-day Erg Chigaga:** 1 night in camp · Zagora, Tamegroute, M\'hamid, a 4x4 crossing, back via Foum Zguid · the remoter dunes.',
+                        '**3-day Marrakech to Fes:** 1 night in camp · Dades and Todra gorges, Merzouga, on to Fes · one-way, no repeated roads.',
+                        '**4-day Merzouga:** 1 night in camp · Dades Valley, Merzouga, Rissani, then N\'kob and Zagora on the way back · a gentler pace.',
+                        '**5-day luxury:** 1 night in camp plus a full day around the dunes · Tizi n\'Tichka, Aït Benhaddou, Dades and Todra gorges, Erg Chebbi · the unhurried route.',
+                    ],
+                ],
             ],
             'faq' => [
+                ['q' => 'Can I do a Sahara desert tour from Marrakech in 2 days?',
+                 'a' => 'Yes, to Zagora: a real desert night with far less driving than Merzouga or Erg Chigaga, which need three days or more. The Zagora dunes are smaller, but you still get a camel ride and a night in camp before returning to Marrakech the next evening.'],
                 ['q' => 'How many days do I need for a Sahara desert tour from Marrakech?',
                  'a' => 'Three days is the comfortable minimum for Merzouga or Erg Chigaga. With two days, choose Zagora. With four or five days you get shorter driving days or a full day in the dunes.'],
                 ['q' => 'How long is the drive from Marrakech to Merzouga?',
@@ -192,7 +207,8 @@ return [
             ],
         ],
 
-        // /tours/day-trips/from/marrakech-morocco — primary "marrakech excursions" (UK 880)
+        // /tours/day-trips/from/marrakech-morocco — co-primaries "marrakech excursions" (UK 880)
+        // and "day trips from marrakech" (UK 1,000) (2026-12-23, proposal P-2)
         'day_trip|marrakech-morocco' => [
             'sections' => [
                 [
@@ -296,7 +312,9 @@ return [
                 ],
             ],
             [
-                'h2' => 'When to plan a luxury trip to Morocco',
+                // Renamed 2026-12-23 (proposal P-3) to carry "luxury morocco holidays" (UK 480);
+                // copy unchanged.
+                'h2' => 'Planning a luxury Morocco holiday',
                 'p'  => [
                     'Spring and autumn are the most comfortable seasons for the desert and the cities alike. Winter brings clear days and cold desert nights, so a heated camp matters more. In summer, plan the south for the early mornings and evenings, and spend the middle of the day at a riad or by a pool.',
                 ],
