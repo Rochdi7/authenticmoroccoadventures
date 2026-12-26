@@ -1,7 +1,7 @@
 # 01 — Previous work recovery
 
 **Project:** Authentic Morocco Adventures (AMA) only · **Recovered:** 2026-12-13
-**Sources read:** `CLAUDE.md`, memory, `docs/seo.md`, git history (`git log`), the client reports in `../Devis & Rapport/03_Rapports_Authentic_Morocco_Adventures/`, the archived November study in `../Devis & Rapport/99_Archive/2026-11_AMA_etude_mots-cles/`, `config/seo_pages.php`, `config/seo_content.php`, and the raw Semrush API responses saved in the Claude session logs on this machine.
+**Sources read:** `CLAUDE.md`, memory, `docs/seo.md`, git history (`git log`), the client reports in `../../Clients/LocalMoroccoTours/Devis & Rapport/03_Rapports_Authentic_Morocco_Adventures/`, the archived November study in `../../Clients/LocalMoroccoTours/Devis & Rapport/99_Archive/2026-11_AMA_etude_mots-cles/`, `config/seo_pages.php`, `config/seo_content.php`, and the raw Semrush API responses saved in the Claude session logs on this machine.
 
 ## 1. What was lost and how it was recovered
 

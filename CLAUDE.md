@@ -49,7 +49,8 @@ content-drafts/<post>/       article.md + notes.md (+ paste-ready HTML)
 
 Docs rule: keep docs few and short — update `docs/seo.md` / `docs/program-import.md`
 instead of adding new report files. Client PDFs/DOCX live outside the repo in
-`../Devis & Rapport/` (named `YYYY-MM_Mois_...`).
+`../../Clients/LocalMoroccoTours/Devis & Rapport/` (named `YYYY-MM_Mois_...`).
+The project moved to `Desktop/Projects/` on 2026-12-26; the reports stayed in `Desktop/Clients/`.
 
 ### Frontend Blade map (`resources/views/front/`)
 

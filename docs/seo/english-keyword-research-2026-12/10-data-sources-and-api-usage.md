@@ -22,7 +22,7 @@
 | Google Search Console | Non-www property screenshot from the owner: 0 clicks, 20 impressions, position 22.3 (3 months) | before 2026-12-10 | Verified (screenshot) | `02-…md` |
 | Live site (`curl`) | Redirects, robots, sitemap, UA tests, crawl of 106 URLs | 2026-12-13 | Verified | `05-…`, `08-…`, `data/05-page-inventory.csv` |
 | Repository | Routes, config, views, git history | 2026-12-13 | Verified | file paths cited in each doc |
-| Archive `../Devis & Rapport/99_Archive/2026-11_AMA_etude_mots-cles/` | Owner decisions 2026-11-10, earlier strategy | 2026-11-10 | Historical | `01-…md` |
+| Archive `../../Clients/LocalMoroccoTours/Devis & Rapport/99_Archive/2026-11_AMA_etude_mots-cles/` | Owner decisions 2026-11-10, earlier strategy | 2026-11-10 | Historical | `01-…md` |
 | Claude session logs | Raw API responses for recovery of lost Nov 10 CSVs | 2026-11 → 12 | Historical | not copied to the repo |
 
 **Not used:**
